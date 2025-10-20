@@ -1,0 +1,61 @@
+{
+  "workflow_name": "OutboundLeadGeneration-Simple",
+  "description": "A minimal workflow to test orchestration with mock agents",
+  "config": {
+    "scoring": {
+      "revenue_weight": 0.4,
+      "employee_weight": 0.3,
+      "signal_weight": 0.3
+    }
+  },
+  "steps": [
+    {
+      "id": "prospect_search",
+      "agent": "ProspectSearchAgent",
+      "inputs": {
+        "icp": {
+          "industry": "SaaS",
+          "location": "USA",
+          "employee_count": {
+            "min": 100,
+            "max": 1000
+          },
+          "revenue": {
+            "min": 20000000,
+            "max": 200000000
+          }
+        },
+        "signals": [
+          "recent_funding",
+          "hiring_for_sales"
+        ]
+      },
+      "instructions": "Return mock leads for testing.",
+      "tools": [],
+      "output_schema": {
+        "leads": [
+          {
+            "company": "string",
+            "contact_name": "string",
+            "email": "string",
+            "linkedin": "string",
+            "signal": "string"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scoring",
+      "agent": "ScoringAgent",
+      "inputs": {
+        "enriched_leads": "{{prospect_search.output.leads}}",
+        "scoring_criteria": "{{config.scoring}}"
+      },
+      "instructions": "Mock scoring of leads.",
+      "tools": [],
+      "output_schema": {
+        "ranked_leads": "array"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "workflow_name": "prospect_automation",
+  "description": "Automated workflow to find, score, contact, and track potential clients.",
+  "agents": [
+    {
+      "name": "ProspectSearchAgent",
+      "path": "agents/prospect_search.py",
+      "input": "seed_keywords",
+      "output": "prospect_list"
+    },
+    {
+      "name": "DataEnrichmentAgent",
+      "path": "agents/data_enrichment.py",
+      "input": "prospect_list",
+      "output": "enriched_prospects"
+    },
+    {
+      "name": "ScoringAgent",
+      "path": "agents/scoring.py",
+      "input": "enriched_prospects",
+      "output": "ranked_prospects"
+    },
+    {
+      "name": "OutreachContentAgent",
+      "path": "agents/outreach_content.py",
+      "input": "ranked_prospects",
+      "output": "email_templates"
+    },
+    {
+      "name": "OutreachExecutorAgent",
+      "path": "agents/outreach_executor.py",
+      "input": "email_templates",
+      "output": "sent_emails"
+    },
+    {
+      "name": "ResponseTrackingAgent",
+      "path": "agents/response_tracking.py",
+      "input": "sent_emails",
+      "output": "responses"
+    },
+    {
+      "name": "FeedbackTrainerAgent",
+      "path": "agents/feedback_trainer.py",
+      "input": "responses",
+      "output": "updated_model"
+    }
+  ]
+}

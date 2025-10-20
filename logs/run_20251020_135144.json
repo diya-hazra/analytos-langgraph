@@ -1,0 +1,112 @@
+{
+  "workflow": "OutboundLeadGeneration-Simple",
+  "logs": [
+    {
+      "step": "prospect_search",
+      "inputs": {
+        "icp": {
+          "industry": "SaaS",
+          "location": "USA",
+          "employee_count": {
+            "min": 100,
+            "max": 1000
+          },
+          "revenue": {
+            "min": 20000000,
+            "max": 200000000
+          }
+        },
+        "signals": [
+          "recent_funding",
+          "hiring_for_sales"
+        ]
+      },
+      "output": {
+        "leads": [
+          {
+            "company": "SaaS-Co-1",
+            "contact_name": "Contact 1",
+            "email": "contact1@saas.com",
+            "linkedin": "https://linkedin.com/in/contact1",
+            "signal": "hiring_for_sales"
+          },
+          {
+            "company": "SaaS-Co-2",
+            "contact_name": "Contact 2",
+            "email": "contact2@saas.com",
+            "linkedin": "https://linkedin.com/in/contact2",
+            "signal": "recent_funding"
+          },
+          {
+            "company": "SaaS-Co-3",
+            "contact_name": "Contact 3",
+            "email": "contact3@saas.com",
+            "linkedin": "https://linkedin.com/in/contact3",
+            "signal": "hiring_for_sales"
+          }
+        ]
+      }
+    },
+    {
+      "step": "scoring",
+      "inputs": {
+        "enriched_leads": [
+          {
+            "company": "SaaS-Co-1",
+            "contact_name": "Contact 1",
+            "email": "contact1@saas.com",
+            "linkedin": "https://linkedin.com/in/contact1",
+            "signal": "hiring_for_sales"
+          },
+          {
+            "company": "SaaS-Co-2",
+            "contact_name": "Contact 2",
+            "email": "contact2@saas.com",
+            "linkedin": "https://linkedin.com/in/contact2",
+            "signal": "recent_funding"
+          },
+          {
+            "company": "SaaS-Co-3",
+            "contact_name": "Contact 3",
+            "email": "contact3@saas.com",
+            "linkedin": "https://linkedin.com/in/contact3",
+            "signal": "hiring_for_sales"
+          }
+        ],
+        "scoring_criteria": {
+          "revenue_weight": 0.4,
+          "employee_weight": 0.3,
+          "signal_weight": 0.3
+        }
+      },
+      "output": {
+        "ranked_leads": [
+          {
+            "company": "SaaS-Co-1",
+            "contact_name": "Contact 1",
+            "email": "contact1@saas.com",
+            "linkedin": "https://linkedin.com/in/contact1",
+            "signal": "hiring_for_sales",
+            "score": 6.3
+          },
+          {
+            "company": "SaaS-Co-2",
+            "contact_name": "Contact 2",
+            "email": "contact2@saas.com",
+            "linkedin": "https://linkedin.com/in/contact2",
+            "signal": "recent_funding",
+            "score": 6.3
+          },
+          {
+            "company": "SaaS-Co-3",
+            "contact_name": "Contact 3",
+            "email": "contact3@saas.com",
+            "linkedin": "https://linkedin.com/in/contact3",
+            "signal": "hiring_for_sales",
+            "score": 6.3
+          }
+        ]
+      }
+    }
+  ]
+}
